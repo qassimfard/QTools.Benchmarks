@@ -1,11 +1,27 @@
-# QTools.Benchmarks
-Public benchmark project by Qassem Thabit Ali Fard. Compares the published Qsm.QTools.SqlServer 1.0.0 package with Dapper 2.1.66. QTools source is not included.
+# QTools وDapper على SQL Server 2022
 
-## Run on Windows
-Install .NET 8 SDK, .NET Framework 4.8 developer pack and SQL Server. Create a dedicated empty benchmark database and set the environment variable QTOOLS_BENCH_CONNECTION to its connection string. Never use a production database.
+## التشغيل
+ضع نسخة `QTools.dll` المصرّح لك باستخدامها بجانب `SqlBench.csproj` قبل البناء. المستودع ينشر سورس المقارنة ونتائجها فقط، ولا يحتوي على ملفات مكتبة QTools.
+
+
+شغّل PowerShell من مجلد المشروع باستخدام حساب Windows لديه اتصال بمثيل SQL Server تجريبي مع مساحة كافية في tempdb. يستهلك الاختبار وقتًا وموارد كبيرة، فاستخدم مثيلًا مخصصًا للتجربة. يلزم .NET 9 SDK واستعادة الحزم من NuGet. لا يتطلب بيانات عملاء.
 
 ```powershell
-dotnet run -c Release -- --rows 10000000 --batch 100000 --repeats 3
+.\Run.ps1 -Server '.\SQL20'
 ```
 
-The program generates 30 integer columns on SQL Server using a deterministic SQL query (no persistent tables), checks every returned field outside the timed region, rotates method order and reports retrieval times and managed memory deltas in benchmark.csv. Connection opening, validation and forced GC are excluded from timings. Memory delta is retained managed memory, not total allocations. This is a new reproducible benchmark, not the original historical benchmark harness. No new performance claims until measured. Requires SQL Server 2016+ compatibility level 130 or higher (OPENJSON).
+يُنشئ البرنامج جدولًا مؤقتًا عامًا باسم عشوائي في tempdb حتى تتمكن العمليات الفرعية من قراءة البيانات نفسها. يحذف SQL Server الجدول عند انتهاء الاتصالات المعنية. يضم الجدول بيانات مولّدة فقط. ملف local.csv للتشغيل الجديد وملف local.log لتشخيص الأخطاء. يجب مراجعة عدد الدفعات المكتملة لكل دالة، فالمشغّل يتابع بعد تعطل عملية فرعية.
+
+## القياس
+- النظام الأصلي Linux x64، معالج AMD EPYC 9V74، .NET 9.0.14 Release، SQL Server 2022 Developer 16.0.4335 على نفس الجهاز. استخدم التشغيل الأصلي System.Data.SqlClient 4.9.0 وDapper 2.1.100 من ملفات DLL مباشرة. مشروع Windows يستخدم نسخ NuGet نفسها مع المصادقة المدمجة والتشفير والثقة بشهادة المثيل المحلي. استخدم القياس الأصلي اتصال TCP محليًا دون طلب التشفير.
+- 10 ملايين صف بمعرّفات متسلسلة وعشرين مليون خلية نصية اختيارية في Note وReference منها 4.5 ملايين NULL. 30 عمودًا إجمالًا. نمط الحقول بعد Id يتكرر كل ألف صف. البيانات مشتقة من تعبيرات SQL داخل البرنامج. تُجلب البيانات فعلًا من SQL Server. لا تشمل التجربة زمن نقل البيانات على شبكة بعيدة.
+- كل مسار كامل يقرأ 100 دفعة مرتبة بمفتاح Id. تضم الدفعة 100 ألف صف. تُنفذ الدفعات الخمسون الأولى لكل مسار ثم يُعكس ترتيب المسارات للخمسين الأخيرة. كل نصف في عملية مستقلة باتصال مفتوح مسبقًا مع إحماء 1000 صف. لا توجد استعلامات متوازية. يتغير نص شرط النطاق في كل دفعة. هذه قراءة واحدة موزّعة على دفعات وليست 100 تكرار للبيانات نفسها.
+- الزمن هو مجموع مدد الجلب داخل كل مسار بما في ذلك تنفيذ SQL ونقل النتائج وبناء المخرجات. يستبعد إنشاء الجدول والإحماء والتحقق وجمع القمامة الإجباري مرة كل عشر دفعات. التخصيصات التراكمية لخيط التنفيذ وليست ذروة RAM أو الذاكرة المقيمة أو استهلاك SQL Server.
+- يتحقق البرنامج من عدد النتائج ومعرّف كل صف وترتيبه وباقي الحقول مقابل ألف صف مرجعي قرأها SqlDataReader مباشرة. يعد DBNull وnull متكافئين. لا يدخل التحقق في الوقت المحتسب. ملف batches.csv يضم الدفعات الناجحة فقط. ملف summary.csv يقتصر على المسارات المكتملة. تتضمن diagnostics.log نتائج الإحماء والأخطاء.
+- المقارنة بين الفئات تحتاج حذرًا. GetGenericList يولّد نوعًا بحقوله وDapper.Dynamic يعيد DapperRow. لا يشمل الزمن تحويلهما لاحقًا إلى Invoice. قارئ البيانات ينسخ كل صف إلى object[] في كلتا المكتبتين. مسار Dapper.ReaderTable يستخدم DataTable.Load بعد ExecuteReader. GetDataAdapter يشمل Fill. مسارات IEnumerable تشمل ToList. GetQueryInfo يشمل جلب البيانات الوصفية. GetDataWithChild استخدم قائمة علاقات فارغة مع MARS، وExecMulti مجموعة نتائج واحدة. لا تقيس التجربة ربط سجلات أب وأبناء.
+- دوال جلب القيمة المفردة أو الصف الواحد أو إنشاء الأنواع فقط ليست ضمن مقارنة جلب قوائم كاملة.
+
+## الاستعلامات المفردة
+يحتوي مجلد SingleRow على مشروع مستقل لتشغيله عبر Run.ps1 من المجلد نفسه. ينشئ جدولًا من 100 ألف صف بنفس الأعمدة ويطلب صفًا واحدًا أو قيمة واحدة أو يتحقق من الوجود. كل مسار ينفذ 10 استعلامات للإحماء ثم أربع جولات من 250 استعلامًا مع عكس الترتيب. لا تقارن هذه الأوقات بزمن جلب عشرة ملايين صف. يتضمن فحص الوجود 500 معرّف موجود و500 غير موجود.
+
+المشروع المرفق يستبعد من التشغيل الافتراضي المسارات التي فشلت. السجل التشخيصي يحتفظ بنتائج المحاولة الأصلية. في الاختبار المفرد تم استخدام اتصال مستقل لكل مسار في كل جولة. قارن فقط المسارات التي لها نظير مكتمل. لا تُحتسب الجولة صفر.

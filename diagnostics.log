@@ -1,0 +1,137 @@
+16.00.4335
+Starting 0 pass 0 08:57:05
+16.00.4335
+Warmup Dapper.Typed System.Collections.Generic.List`1[Invoice]
+Starting 1 pass 0 08:57:22
+16.00.4335
+Warmup QDataTable.GetQuery<T> System.Collections.Generic.List`1[Invoice]
+Starting 3 pass 0 08:57:36
+16.00.4335
+Warmup ConnectDb.GetTypedListOf System.Collections.Generic.List`1[Invoice]
+Starting 4 pass 0 08:57:49
+16.00.4335
+Warmup ConnectDb.GetData<T> System.Collections.Generic.List`1[Invoice]
+Starting 6 pass 0 08:58:02
+16.00.4335
+Warmup ConnectDb.GetGenericList System.Collections.Generic.List`1[System.Object]
+Starting 5 pass 0 08:58:20
+16.00.4335
+Warmup Dapper.Dynamic System.Collections.Generic.List`1[System.Object]
+Starting 2 pass 0 08:58:48
+16.00.4335
+Error QDataTable.GetData<T> Cannot implicitly convert type 'System.Func<System.Data.Common.DbDataReader,Invoice>' to 'System.Func<System.Data.Common.DbDataReader,string[],object>'    at CallSite.Target(Closure, CallSite, Object)
+Stopped 2 exit 2
+Starting 7 pass 0 08:58:49
+16.00.4335
+Warmup QDataTable.GetQuery(reader) System.Collections.Generic.List`1[System.Object]
+Starting 8 pass 0 08:59:03
+16.00.4335
+Warmup QDataTable.Load Qsm.QTools.SqlServer.Dynamic.QObject[]
+Stopped 8 exit 139
+Starting 9 pass 0 08:59:04
+16.00.4335
+Warmup QDataTable.LoadW System.Collections.Generic.List`1[Qsm.QTools.SqlServer.Dynamic.QObject]
+Starting 10 pass 0 08:59:26
+16.00.4335
+Warmup QDataTable.LoadWX System.Collections.Generic.List`1[Qsm.QTools.SqlServer.Dynamic.QObject]
+Starting 11 pass 0 08:59:48
+16.00.4335
+Warmup QDataTable.LoadWXR System.Collections.Generic.List`1[System.Object]
+Stopped 11 exit 139
+Starting 12 pass 0 08:59:49
+16.00.4335
+Warmup QDataTable.ExecMulti System.Collections.Generic.List`1[System.Object]
+Starting 13 pass 0 09:00:09
+16.00.4335
+Error QDataTable.GetDataWithChild(empty) Value cannot be null. (Parameter 'name')    at System.ArgumentNullException.Throw(String paramName)
+Stopped 13 exit 2
+Starting 14 pass 0 09:00:10
+16.00.4335
+Error ConnectDb.GetData Cannot implicitly convert type 'System.Collections.Generic.List<Qsm.QTools.SqlServer.Dynamic.QObject>' to 'System.Collections.Generic.List<object>'    at CallSite.Target(Closure, CallSite, Object)
+Stopped 14 exit 2
+Starting 15 pass 0 09:00:10
+16.00.4335
+Warmup ConnectDb.GetDataW System.Collections.Generic.List`1[Qsm.QTools.SqlServer.Dynamic.QObject]
+Starting 16 pass 0 09:00:29
+16.00.4335
+Error ConnectDb.GetDataAsEnumerable Cannot perform runtime binding on a null reference    at CallSite.Target(Closure, CallSite, Object, DbDataReader, ColInfo)
+Stopped 16 exit 2
+Starting 17 pass 0 09:00:30
+16.00.4335
+Warmup ConnectDb.GetQueryEnumerable System.Collections.Generic.List`1[System.Object]
+Starting 18 pass 0 09:00:51
+16.00.4335
+Warmup ConnectDb.GetDataTable System.Data.DataRowCollection
+Starting 19 pass 0 09:01:16
+16.00.4335
+Warmup ConnectDb.GetDataReader System.Collections.Generic.List`1[System.Object[]]
+Starting 20 pass 0 09:01:34
+16.00.4335
+Warmup ConnectDb.GetDataReader(behavior) System.Collections.Generic.List`1[System.Object[]]
+Starting 21 pass 0 09:01:52
+16.00.4335
+Warmup ConnectDb.GetDataAdapter System.Data.DataRowCollection
+Starting 22 pass 0 09:02:16
+16.00.4335
+Warmup Dapper.Reader System.Collections.Generic.List`1[System.Object[]]
+Starting 23 pass 0 09:02:33
+16.00.4335
+Error ConnectDb.GetQueryInfo generated row 0    at Program.<<Main>$>g__Verify|0_4(ICollection list, Int32 lo, Int32 n, <>c__DisplayClass0_0&)
+Stopped 23 exit 2
+Starting 24 pass 0 09:02:34
+16.00.4335
+Warmup Dapper.ReaderTable System.Data.DataRowCollection
+Starting 24 pass 1 09:04:10
+16.00.4335
+Warmup Dapper.ReaderTable System.Data.DataRowCollection
+Starting 22 pass 1 09:05:52
+16.00.4335
+Warmup Dapper.Reader System.Collections.Generic.List`1[System.Object[]]
+Starting 21 pass 1 09:06:14
+16.00.4335
+Warmup ConnectDb.GetDataAdapter System.Data.DataRowCollection
+Starting 20 pass 1 09:06:36
+16.00.4335
+Warmup ConnectDb.GetDataReader(behavior) System.Collections.Generic.List`1[System.Object[]]
+Starting 19 pass 1 09:06:53
+16.00.4335
+Warmup ConnectDb.GetDataReader System.Collections.Generic.List`1[System.Object[]]
+Starting 18 pass 1 09:07:09
+16.00.4335
+Warmup ConnectDb.GetDataTable System.Data.DataRowCollection
+Starting 17 pass 1 09:07:31
+16.00.4335
+Warmup ConnectDb.GetQueryEnumerable System.Collections.Generic.List`1[System.Object]
+Starting 15 pass 1 09:07:52
+16.00.4335
+Warmup ConnectDb.GetDataW System.Collections.Generic.List`1[Qsm.QTools.SqlServer.Dynamic.QObject]
+Starting 12 pass 1 09:08:13
+16.00.4335
+Warmup QDataTable.ExecMulti System.Collections.Generic.List`1[System.Object]
+Starting 10 pass 1 09:08:33
+16.00.4335
+Warmup QDataTable.LoadWX System.Collections.Generic.List`1[Qsm.QTools.SqlServer.Dynamic.QObject]
+Starting 9 pass 1 09:08:56
+16.00.4335
+Warmup QDataTable.LoadW System.Collections.Generic.List`1[Qsm.QTools.SqlServer.Dynamic.QObject]
+Starting 7 pass 1 09:09:16
+16.00.4335
+Warmup QDataTable.GetQuery(reader) System.Collections.Generic.List`1[System.Object]
+Starting 5 pass 1 09:09:32
+16.00.4335
+Warmup Dapper.Dynamic System.Collections.Generic.List`1[System.Object]
+Starting 6 pass 1 09:09:54
+16.00.4335
+Warmup ConnectDb.GetGenericList System.Collections.Generic.List`1[System.Object]
+Starting 4 pass 1 09:10:13
+16.00.4335
+Warmup ConnectDb.GetData<T> System.Collections.Generic.List`1[Invoice]
+Starting 3 pass 1 09:10:26
+16.00.4335
+Warmup ConnectDb.GetTypedListOf System.Collections.Generic.List`1[Invoice]
+Starting 1 pass 1 09:10:40
+16.00.4335
+Warmup QDataTable.GetQuery<T> System.Collections.Generic.List`1[Invoice]
+Starting 0 pass 1 09:10:54
+16.00.4335
+Warmup Dapper.Typed System.Collections.Generic.List`1[Invoice]

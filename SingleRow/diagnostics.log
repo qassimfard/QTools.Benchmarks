@@ -1,0 +1,5 @@
+16.00.4335
+ConnectDb.IsFound There is already an open DataReader associated with this Command which must be closed first.
+ConnectDb.GetFieldValue There is already an open DataReader associated with this Command which must be closed first.
+QDataTable.GetSingleResult There is already an open DataReader associated with this Command which must be closed first.
+ConnectDb.GetSingleResult There is already an open DataReader associated with this Command which must be closed first.
